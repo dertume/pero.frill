@@ -1,0 +1,120 @@
+/* MindOS Styles - Retro-futuristic (Win98 + Neuro Holography) */
+:root {
+  --bg: #05060a; /* near black */
+  --fg: #d9fffd; /* light turquoise */
+  --neon: #a26aff; /* neon violet */
+  --cyan: #77ffe0; /* soft mint */
+  --glass: rgba(162, 106, 255, 0.12);
+  --glass-strong: rgba(162, 106, 255, 0.18);
+  --border: rgba(119, 255, 224, 0.35);
+  --grid: rgba(119, 255, 224, 0.06);
+  --shadow: 0 10px 30px rgba(162, 106, 255, 0.25), inset 0 0 0 1px var(--border);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'IBM Plex Mono', 'Inter', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  background: radial-gradient(1200px 800px at 70% 30%, rgba(162,106,255,0.10), transparent 60%),
+              radial-gradient(900px 1200px at 20% 80%, rgba(119,255,224,0.10), transparent 60%),
+              var(--bg);
+  color: var(--fg);
+  overflow: hidden; /* keep desktop fixed */
+}
+
+.hidden { display: none !important; }
+
+/* Subtle neuro grid */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(transparent 31px, var(--grid) 32px), linear-gradient(90deg, transparent 31px, var(--grid) 32px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+/* Boot screen */
+.boot-screen {
+  position: fixed; inset: 0; display: grid; place-items: center; background: #000;
+}
+.boot-content { text-align: center; }
+.logo {
+  font-size: 56px; letter-spacing: 2px; color: var(--fg); text-shadow: 0 0 18px var(--neon);
+}
+.logo span { color: var(--neon); }
+.boot-text { margin-top: 12px; font-size: 14px; color: var(--cyan); }
+.boot-text .ok { color: #7CFC00; }
+.boot-progress { margin-top: 24px; width: 320px; height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; box-shadow: var(--shadow); }
+.boot-progress .bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--neon), var(--cyan)); transition: width 1.6s cubic-bezier(.22,.61,.36,1); }
+
+/* Desktop */
+.desktop { position: fixed; inset: 0; display: grid; grid-template-rows: 1fr 40px; }
+.desktop-icons {
+  padding: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; align-content: start;
+}
+.icon { 
+  background: transparent; border: 1px solid transparent; color: var(--fg); text-align: center; padding: 12px 8px; border-radius: 10px; cursor: pointer; 
+  transition: transform .2s ease, background .2s ease, border-color .2s ease; backdrop-filter: blur(4px);
+}
+.icon:hover { background: var(--glass); border-color: var(--border); transform: translateY(-2px); }
+.icon:active { transform: translateY(0); }
+.icon-glyph { font-size: 26px; }
+.icon-label { margin-top: 6px; font-size: 12px; color: var(--cyan); }
+
+/* Windows */
+.windows { position: relative; height: calc(100vh - 40px); overflow: visible; }
+.window {
+  position: absolute; top: 10%; left: 10%; min-width: 360px; min-height: 220px; max-width: 80vw; max-height: 72vh; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, rgba(5,6,10,0.82), rgba(5,6,10,0.92));
+  border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow);
+  transform-origin: top left; opacity: 0; transform: scale(0.96);
+}
+.window.active { z-index: 50; }
+.window-header { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: linear-gradient(180deg, rgba(162,106,255,0.18), rgba(162,106,255,0.06)); border-bottom: 1px solid var(--border); border-top-left-radius: 10px; border-top-right-radius: 10px; cursor: move; user-select: none; }
+.window-title { font-size: 13px; color: var(--fg); letter-spacing: 0.5px; }
+.window-controls { margin-left: auto; display: flex; gap: 6px; }
+.ctrl { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--border); cursor: pointer; position: relative; }
+.ctrl.close { background: #ff4d4f; }
+.ctrl.min { background: #ffd666; }
+.ctrl.max { background: #95de64; }
+.window-body { padding: 12px; overflow: auto; flex: 1; }
+
+/* Taskbar */
+.taskbar { height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; background: rgba(10,10,14,0.85); border-top: 1px solid var(--border); backdrop-filter: blur(6px); }
+.start-button { background: linear-gradient(180deg, rgba(162,106,255,0.25), rgba(162,106,255,0.08)); color: var(--fg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.taskbar-items { display: flex; gap: 8px; margin-left: 8px; }
+.taskbar-item { background: var(--glass); border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; font-size: 12px; cursor: pointer; }
+.clock { font-size: 12px; color: var(--cyan); }
+.system-message { font-size: 12px; color: var(--fg); margin-right: 12px; opacity: 0.85; }
+
+/* Notifications */
+.notifications { position: fixed; right: 12px; bottom: 52px; display: grid; gap: 8px; }
+.notification { background: rgba(5,6,10,0.92); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; box-shadow: var(--shadow); font-size: 12px; opacity: 0; transform: translateY(10px); }
+
+/* Terminal */
+.terminal { font-size: 13px; line-height: 1.45; font-family: 'IBM Plex Mono', monospace; color: var(--fg); }
+.terminal .line { white-space: pre-wrap; }
+.cursor { display: inline-block; width: 8px; height: 14px; background: var(--fg); margin-left: 2px; animation: blink 1s steps(1) infinite; vertical-align: -2px; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Markdown content */
+.md h1 { font-size: 18px; margin: 0 0 8px; color: var(--cyan); }
+.md h2 { font-size: 16px; margin: 16px 0 8px; color: var(--neon); }
+.md p, .md li { font-size: 13px; opacity: 0.95; }
+.md ul { padding-left: 18px; }
+.md code { background: rgba(255,255,255,0.06); padding: 1px 4px; border-radius: 4px; }
+
+/* Appear / minimize animations */
+@keyframes windowIn {
+  0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes windowOut {
+  0% { opacity: 1; transform: scale(1) }
+  100% { opacity: 0; transform: scale(0.96) translateY(6px); }
+}
+
+/* Utility */
+.center { display: grid; place-items: center; }

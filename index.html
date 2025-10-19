@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindOS — Neural Desktop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/mindos.css" />
+</head>
+<body>
+  <!-- Boot Screen -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-content">
+      <div class="logo">Mind<span>OS</span></div>
+      <div class="boot-text">Initializing neural interface... <span class="ok">[OK]</span></div>
+      <div class="boot-progress"><div class="bar"></div></div>
+    </div>
+  </div>
+
+  <!-- Ambient Audio (user gesture required to play fully) -->
+  <audio id="ambient-audio" src="/assets/ambient.mp3" preload="auto"></audio>
+
+  <!-- Desktop -->
+  <div id="desktop" class="desktop hidden">
+    <div id="desktop-icons" class="desktop-icons">
+      <button class="icon" data-open="ideas">
+        <div class="icon-glyph">💡</div>
+        <div class="icon-label">/ideas/</div>
+      </button>
+      <button class="icon" data-open="dreams">
+        <div class="icon-glyph">🌌</div>
+        <div class="icon-label">/dreams/</div>
+      </button>
+      <button class="icon" data-open="fears">
+        <div class="icon-glyph">⚠️</div>
+        <div class="icon-label">/fears/</div>
+      </button>
+      <button class="icon" data-open="memories">
+        <div class="icon-glyph">🧠</div>
+        <div class="icon-label">/memories/</div>
+      </button>
+      <button class="icon" data-open="trash">
+        <div class="icon-glyph">🗑️</div>
+        <div class="icon-label">/trash/</div>
+      </button>
+      <button class="icon" data-open="terminal">
+        <div class="icon-glyph">>_</div>
+        <div class="icon-label">terminal</div>
+      </button>
+      <button class="icon" data-open="settings">
+        <div class="icon-glyph">⚙️</div>
+        <div class="icon-label">settings</div>
+      </button>
+    </div>
+
+    <!-- Windows Container -->
+    <div id="windows" class="windows"></div>
+
+    <!-- Taskbar -->
+    <div class="taskbar">
+      <div class="taskbar-left">
+        <button id="start-button" class="start-button">MindOS</button>
+        <div id="taskbar-items" class="taskbar-items"></div>
+      </div>
+      <div class="taskbar-right">
+        <div id="system-message" class="system-message">Загружаю подсознание...</div>
+        <div id="clock" class="clock"></div>
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notifications" class="notifications"></div>
+  </div>
+
+  <script src="/js/mindos.js"></script>
+</body>
+</html>
