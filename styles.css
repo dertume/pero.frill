@@ -1,0 +1,182 @@
+/* MindOS Theme */
+:root {
+  --bg: #07080c;
+  --fg: #e6fff9;
+  --neon-purple: #a855f7;
+  --neon-cyan: #5ffbf1;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(255, 255, 255, 0.12);
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+}
+
+/***** Desktop Icons *****/
+.mind-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fg);
+  border-radius: 8px;
+  transition: transform 0.15s ease, border-color 0.2s, box-shadow 0.2s;
+  user-select: none;
+}
+.mind-icon:hover {
+  border-color: rgba(168,85,247,0.5);
+  box-shadow: 0 0 0 1px rgba(168,85,247,0.25), 0 0 12px rgba(95,251,241,0.2);
+  transform: translateY(-2px);
+}
+.mind-icon:active {
+  transform: translateY(0px) scale(0.98);
+}
+.icon-emoji {
+  font-size: 26px;
+  filter: drop-shadow(0 0 8px rgba(95,251,241,0.3));
+}
+.icon-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: rgba(255,255,255,0.75);
+}
+
+/***** Windows *****/
+.mind-window {
+  position: absolute;
+  top: 100px;
+  left: 100px;
+  min-width: 320px;
+  min-height: 220px;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(95,251,241,0.16), 0 0 24px rgba(168,85,247,0.25);
+  overflow: hidden;
+  backdrop-filter: blur(6px) saturate(130%);
+}
+.mind-window .titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, rgba(168,85,247,0.18), rgba(168,85,247,0.06));
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  cursor: grab;
+  user-select: none;
+}
+.mind-window .title {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: var(--fg);
+  letter-spacing: 0.06em;
+}
+.mind-window .controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.window-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+.window-btn.min { background: #ffd166; }
+.window-btn.max { background: #06d6a0; }
+.window-btn.close { background: #ef476f; }
+
+.mind-window .content {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+}
+
+/***** Terminal *****/
+.terminal {
+  font-family: "IBM Plex Mono", monospace;
+  background: rgba(0,0,0,0.6);
+  color: var(--fg);
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.terminal .output {
+  height: 240px;
+  overflow: auto;
+  padding: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.terminal .prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+.terminal .input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--fg);
+  font-family: inherit;
+}
+.cursor-blink::after {
+  content: "_";
+  display: inline-block;
+  margin-left: 2px;
+  width: 6px;
+  color: var(--neon-cyan);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/***** Lists and items *****/
+.item-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 10px;
+  transition: border-color .2s ease, transform .15s ease;
+}
+.item-card:hover {
+  border-color: rgba(95,251,241,0.5);
+  transform: translateY(-2px);
+}
+
+/***** Notifications *****/
+.toast {
+  padding: 10px 12px;
+  margin-top: 10px;
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  color: var(--fg);
+  box-shadow: 0 0 0 1px rgba(95,251,241,0.2), 0 0 16px rgba(168,85,247,0.25);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+}
+
+/***** Scrollbar *****/
+*::-webkit-scrollbar { height: 10px; width: 10px; }
+*::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); }
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(168,85,247,0.55), rgba(95,251,241,0.55));
+  border-radius: 8px;
+}
+
+/***** Utility *****/
+.hidden { display: none; }
+.no-select { user-select: none; }

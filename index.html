@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MindOS — Neural Desktop</title>
+    <meta name="description" content="MindOS — операционная система внутри сознания: идеи, мечты, страхи, воспоминания." />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind Play CDN (no build needed) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              bg: "#07080c",
+              neon: {
+                purple: "#a855f7",
+                cyan: "#5ffbf1",
+              },
+            },
+            fontFamily: {
+              mono: ["IBM Plex Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+              sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              neon: "0 0 0 1px rgba(168,85,247,0.5), 0 0 12px rgba(95,251,241,0.25)",
+              neonStrong: "0 0 0 1px rgba(95,251,241,0.8), 0 0 24px rgba(168,85,247,0.6)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-mFJ6U9kTgXDT+7f7aob2HqkbmJXh2yYQh3GQZfPp2uMGI2wGqGbw5wT6aQz9mXhEYvO5HjHMIp7ao4uYQqN1wA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="bg-bg text-white font-sans selection:bg-neon-purple/30 selection:text-white overflow-hidden">
+    <!-- Boot Screen -->
+    <div id="boot-screen" class="fixed inset-0 z-[1000] flex items-center justify-center bg-black text-neon-cyan">
+      <div class="w-full max-w-2xl p-6">
+        <div class="mb-6 text-center">
+          <div class="text-4xl md:text-5xl font-bold tracking-[0.2em] text-neon-cyan drop-shadow-[0_0_12px_rgba(95,251,241,0.6)]">MindOS</div>
+          <div class="text-neon-purple mt-2 font-mono">Neural Desktop Interface</div>
+        </div>
+        <div id="boot-log" class="h-48 overflow-hidden bg-white/5 border border-white/10 rounded-md p-3 font-mono text-sm leading-relaxed">
+          <div class="opacity-60">Booting MindOS...</div>
+        </div>
+        <button id="boot-start" class="mt-6 w-full py-2.5 border border-neon-purple/60 rounded-md text-neon-cyan font-mono tracking-widest hover:shadow-neon transition shadow-[0_0_0_1px_rgba(168,85,247,.2)]">
+          START
+        </button>
+        <div class="text-center text-xs mt-2 font-mono text-white/50">“Initializing neural interface... [OK]”</div>
+      </div>
+    </div>
+
+    <!-- Desktop -->
+    <div id="desktop" class="fixed inset-0 hidden">
+      <!-- background grid and glow -->
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div class="w-full h-full bg-[radial-gradient(circle_at_20%_10%,rgba(168,85,247,.15),transparent_40%),radial-gradient(circle_at_80%_80%,rgba(95,251,241,.12),transparent_40%)]"></div>
+        <div class="absolute inset-0 opacity-20 mix-blend-screen" style="background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 40px 40px;"></div>
+      </div>
+
+      <!-- Icons -->
+      <div id="desktop-icons" class="grid grid-cols-3 sm:grid-cols-6 gap-6 p-6 relative z-10 max-w-5xl">
+        <button class="mind-icon" data-app="ideas">
+          <span class="icon-emoji">💡</span>
+          <span class="icon-label">/ideas/</span>
+        </button>
+        <button class="mind-icon" data-app="dreams">
+          <span class="icon-emoji">🌙</span>
+          <span class="icon-label">/dreams/</span>
+        </button>
+        <button class="mind-icon" data-app="fears">
+          <span class="icon-emoji">⚠️</span>
+          <span class="icon-label">/fears/</span>
+        </button>
+        <button class="mind-icon" data-app="memories">
+          <span class="icon-emoji">🧠</span>
+          <span class="icon-label">/memories/</span>
+        </button>
+        <button class="mind-icon" data-app="trash">
+          <span class="icon-emoji">🗑️</span>
+          <span class="icon-label">/trash/</span>
+        </button>
+        <button class="mind-icon" data-app="terminal">
+          <span class="icon-emoji">>_</span>
+          <span class="icon-label">terminal</span>
+        </button>
+        <button class="mind-icon" data-app="settings">
+          <span class="icon-emoji">⚙️</span>
+          <span class="icon-label">settings</span>
+        </button>
+      </div>
+
+      <!-- Windows container -->
+      <div id="windows-layer" class="absolute inset-0 z-20"></div>
+
+      <!-- Notifications -->
+      <div id="notifications" class="fixed top-4 right-4 z-[999]"></div>
+
+      <!-- Taskbar -->
+      <div id="taskbar" class="absolute bottom-0 left-0 right-0 z-30 flex items-center justify-between px-3 py-2 bg-black/40 backdrop-blur border-t border-white/10">
+        <div class="flex items-center gap-2">
+          <button id="start-button" class="px-3 py-1.5 border border-white/10 rounded text-neon-cyan font-mono text-xs hover:border-neon-purple/50 hover:shadow-neon transition">MindOS</button>
+          <div id="taskbar-windows" class="flex items-center gap-2"></div>
+        </div>
+        <div id="taskbar-clock" class="font-mono text-sm text-white/70"></div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
