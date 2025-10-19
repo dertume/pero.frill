@@ -1,0 +1,637 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #0a0a0f;
+    --dark-bg: #111118;
+    --neon-purple: #b44aff;
+    --neon-cyan: #4affef;
+    --neon-pink: #ff4a9f;
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0b0;
+    --window-border: #2a2a3a;
+    --glow-purple: rgba(180, 74, 255, 0.5);
+    --glow-cyan: rgba(74, 255, 239, 0.5);
+}
+
+body {
+    font-family: 'IBM Plex Mono', monospace;
+    background: var(--black);
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+    user-select: none;
+}
+
+/* Boot Screen */
+.boot-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    transition: opacity 0.5s ease-out;
+}
+
+.boot-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.boot-content {
+    text-align: center;
+    max-width: 600px;
+    width: 90%;
+}
+
+.logo {
+    margin-bottom: 3rem;
+    animation: logoGlow 2s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+    0%, 100% { filter: drop-shadow(0 0 20px var(--glow-purple)); }
+    50% { filter: drop-shadow(0 0 40px var(--glow-cyan)); }
+}
+
+.logo-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.brain-icon {
+    display: inline-block;
+    color: var(--neon-purple);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.logo-text {
+    font-size: 3rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.2em;
+}
+
+.boot-messages {
+    margin: 2rem 0;
+    text-align: left;
+    font-size: 0.9rem;
+    min-height: 200px;
+}
+
+.boot-line {
+    color: var(--neon-cyan);
+    margin: 0.5rem 0;
+    opacity: 0;
+    animation: bootLineAppear 0.3s ease-out forwards;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.boot-line:nth-child(1) { animation-delay: 0.5s; }
+.boot-line:nth-child(2) { animation-delay: 1s; }
+.boot-line:nth-child(3) { animation-delay: 1.5s; }
+.boot-line:nth-child(4) { animation-delay: 2s; }
+.boot-line:nth-child(5) { animation-delay: 2.5s; }
+.boot-line:nth-child(6) { animation-delay: 3s; }
+.boot-line:nth-child(7) { animation-delay: 3.5s; }
+.boot-line:nth-child(8) { animation-delay: 4s; }
+.boot-line:nth-child(9) { animation-delay: 4.5s; }
+
+@keyframes bootLineAppear {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.final-line {
+    color: var(--neon-purple);
+    font-weight: 600;
+}
+
+.boot-progress {
+    width: 100%;
+    height: 3px;
+    background: var(--window-border);
+    margin-top: 2rem;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.boot-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+    width: 0%;
+    animation: progressBar 5s ease-in-out forwards;
+    box-shadow: 0 0 10px var(--glow-cyan);
+}
+
+@keyframes progressBar {
+    to { width: 100%; }
+}
+
+/* Desktop */
+.desktop {
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a0a1f 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.desktop::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(180, 74, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(74, 255, 239, 0.1) 0%, transparent 50%);
+    animation: bgPulse 10s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes bgPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.8; }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Taskbar */
+.taskbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    background: rgba(17, 17, 24, 0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--window-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem;
+    z-index: 1000;
+    box-shadow: 0 -2px 20px rgba(180, 74, 255, 0.2);
+}
+
+.taskbar-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.start-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, var(--neon-purple), #8a2be2);
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px var(--glow-purple);
+}
+
+.start-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px var(--glow-purple);
+}
+
+.start-icon {
+    font-size: 1.2rem;
+}
+
+.taskbar-apps {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.taskbar-app {
+    padding: 0.5rem 1rem;
+    background: rgba(42, 42, 58, 0.6);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    font-size: 0.85rem;
+}
+
+.taskbar-app:hover {
+    background: rgba(180, 74, 255, 0.2);
+    border-color: var(--neon-purple);
+}
+
+.taskbar-app.active {
+    background: rgba(180, 74, 255, 0.3);
+    border-color: var(--neon-purple);
+}
+
+.taskbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.system-tray {
+    display: flex;
+    gap: 0.8rem;
+    padding-right: 1rem;
+    border-right: 1px solid var(--window-border);
+}
+
+.tray-icon {
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.tray-icon:hover {
+    transform: scale(1.2);
+}
+
+.clock {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--neon-cyan);
+    font-weight: 500;
+    min-width: 50px;
+}
+
+/* Desktop Icons */
+.desktop-icons {
+    display: grid;
+    grid-template-columns: repeat(1, 80px);
+    gap: 1.5rem;
+    padding: 2rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.8rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.icon:hover {
+    background: rgba(180, 74, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.icon:active {
+    transform: scale(0.95);
+}
+
+.icon-image {
+    font-size: 2.5rem;
+    filter: drop-shadow(0 0 8px var(--glow-purple));
+}
+
+.icon-label {
+    font-size: 0.75rem;
+    text-align: center;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Windows */
+.windows-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 48px);
+    pointer-events: none;
+}
+
+.window {
+    position: absolute;
+    background: rgba(17, 17, 24, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--window-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    min-width: 400px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    pointer-events: auto;
+    animation: windowAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+}
+
+@keyframes windowAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.window.minimizing {
+    animation: windowMinimize 0.3s ease-out forwards;
+}
+
+@keyframes windowMinimize {
+    to {
+        opacity: 0;
+        transform: scale(0.5) translateY(100px);
+    }
+}
+
+.window-titlebar {
+    background: linear-gradient(135deg, rgba(180, 74, 255, 0.3), rgba(74, 255, 239, 0.3));
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+    border-bottom: 1px solid var(--window-border);
+    user-select: none;
+}
+
+.window-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.window-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.window-control {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--window-border);
+    background: rgba(42, 42, 58, 0.6);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-size: 0.8rem;
+}
+
+.window-control:hover {
+    transform: scale(1.1);
+}
+
+.window-control.minimize:hover {
+    background: rgba(74, 255, 239, 0.3);
+    border-color: var(--neon-cyan);
+}
+
+.window-control.maximize:hover {
+    background: rgba(180, 74, 255, 0.3);
+    border-color: var(--neon-purple);
+}
+
+.window-control.close:hover {
+    background: rgba(255, 74, 159, 0.3);
+    border-color: var(--neon-pink);
+}
+
+.window-content {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    font-family: 'Inter', sans-serif;
+}
+
+.window-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.window-content::-webkit-scrollbar-track {
+    background: rgba(42, 42, 58, 0.3);
+}
+
+.window-content::-webkit-scrollbar-thumb {
+    background: var(--neon-purple);
+    border-radius: 4px;
+}
+
+.window-content::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-cyan);
+}
+
+/* File Browser */
+.file-list {
+    list-style: none;
+}
+
+.file-item {
+    padding: 0.75rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    background: rgba(42, 42, 58, 0.3);
+    border: 1px solid transparent;
+}
+
+.file-item:hover {
+    background: rgba(180, 74, 255, 0.2);
+    border-color: var(--neon-purple);
+    transform: translateX(5px);
+}
+
+.file-icon {
+    font-size: 1.5rem;
+}
+
+.file-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9rem;
+}
+
+.file-content {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: rgba(10, 10, 15, 0.5);
+    border-radius: 4px;
+    border: 1px solid var(--window-border);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+/* Terminal */
+.terminal-content {
+    background: rgba(10, 10, 15, 0.8);
+    padding: 1rem;
+    border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.terminal-output {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+}
+
+.terminal-line {
+    margin: 0.25rem 0;
+    color: var(--neon-cyan);
+}
+
+.terminal-line.error {
+    color: var(--neon-pink);
+}
+
+.terminal-line.success {
+    color: #4aff7f;
+}
+
+.terminal-input-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.terminal-prompt {
+    color: var(--neon-purple);
+}
+
+.terminal-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9rem;
+}
+
+.terminal-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: var(--neon-cyan);
+    animation: cursorBlink 1s steps(2) infinite;
+}
+
+@keyframes cursorBlink {
+    50% { opacity: 0; }
+}
+
+/* Notifications */
+.notifications {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+.notification {
+    background: rgba(17, 17, 24, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--window-border);
+    border-left: 3px solid var(--neon-cyan);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    min-width: 300px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    animation: notificationSlide 0.3s ease-out;
+    pointer-events: auto;
+}
+
+@keyframes notificationSlide {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.notification.fade-out {
+    animation: notificationFadeOut 0.3s ease-out forwards;
+}
+
+@keyframes notificationFadeOut {
+    to {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+}
+
+.notification-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--neon-cyan);
+    margin-bottom: 0.25rem;
+}
+
+.notification-message {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-family: 'Inter', sans-serif;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .window {
+        min-width: 90vw;
+        min-height: 50vh;
+    }
+    
+    .desktop-icons {
+        grid-template-columns: repeat(2, 80px);
+    }
+    
+    .notification {
+        min-width: calc(100vw - 2rem);
+    }
+}
