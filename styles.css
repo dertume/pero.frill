@@ -1,0 +1,653 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'IBM Plex Mono', monospace;
+    background: #000;
+    color: #00ffff;
+    overflow: hidden;
+    user-select: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Boot Screen */
+.boot-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #000 0%, #1a0033 50%, #000 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.boot-content {
+    text-align: center;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.logo {
+    margin-bottom: 3rem;
+}
+
+.logo-text {
+    font-size: 4rem;
+    font-weight: 600;
+    background: linear-gradient(45deg, #ff00ff, #00ffff, #ff00ff);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 3s ease-in-out infinite;
+    text-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+}
+
+.logo-subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    margin-top: 0.5rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.boot-progress {
+    width: 400px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff00ff, #00ffff);
+    width: 0%;
+    animation: progressFill 4s ease-in-out forwards;
+}
+
+.boot-messages {
+    text-align: left;
+    font-size: 0.9rem;
+    color: #00ffff;
+}
+
+.boot-message {
+    opacity: 0;
+    margin-bottom: 0.5rem;
+    animation: messageAppear 0.5s ease-in-out forwards;
+}
+
+.boot-message:nth-child(1) { animation-delay: 0.5s; }
+.boot-message:nth-child(2) { animation-delay: 1.5s; }
+.boot-message:nth-child(3) { animation-delay: 2.5s; }
+.boot-message:nth-child(4) { animation-delay: 3.5s; }
+
+/* Desktop */
+.desktop {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    overflow: hidden;
+}
+
+.desktop-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+        linear-gradient(135deg, #000 0%, #0a0a0a 100%);
+    animation: backgroundPulse 10s ease-in-out infinite;
+}
+
+/* Desktop Icons */
+.desktop-icons {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.desktop-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80px;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.desktop-icon:hover {
+    background: rgba(0, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.icon-image {
+    font-size: 2rem;
+    margin-bottom: 5px;
+    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5));
+}
+
+.icon-label {
+    font-size: 0.8rem;
+    color: #00ffff;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Windows */
+.windows-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 40px);
+    pointer-events: none;
+}
+
+.window {
+    position: absolute;
+    min-width: 400px;
+    min-height: 300px;
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid #00ffff;
+    border-radius: 8px;
+    box-shadow: 
+        0 0 20px rgba(0, 255, 255, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    pointer-events: all;
+    animation: windowAppear 0.3s ease-out;
+    resize: both;
+    overflow: hidden;
+}
+
+.window-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: linear-gradient(90deg, rgba(255, 0, 255, 0.2), rgba(0, 255, 255, 0.2));
+    border-bottom: 1px solid #333;
+    cursor: move;
+}
+
+.window-title {
+    font-weight: 500;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+}
+
+.window-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.window-btn {
+    width: 20px;
+    height: 20px;
+    border: 1px solid #666;
+    background: #222;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.window-btn:hover {
+    background: #444;
+    border-color: #00ffff;
+}
+
+.close-btn:hover {
+    background: #ff0066;
+    border-color: #ff0066;
+}
+
+.window-content {
+    padding: 20px;
+    height: calc(100% - 50px);
+    overflow-y: auto;
+    color: #ccc;
+}
+
+/* Terminal */
+.terminal {
+    height: 100%;
+    background: #000;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.terminal-header {
+    padding: 10px;
+    background: #111;
+    border-bottom: 1px solid #333;
+    color: #00ffff;
+    font-size: 0.9rem;
+}
+
+.terminal-body {
+    padding: 15px;
+    height: calc(100% - 40px);
+    display: flex;
+    flex-direction: column;
+}
+
+.terminal-output {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.terminal-line {
+    margin-bottom: 5px;
+    color: #00ffff;
+}
+
+.terminal-input-line {
+    display: flex;
+    align-items: center;
+    color: #00ffff;
+    font-size: 0.9rem;
+}
+
+.terminal-prompt {
+    color: #ff00ff;
+    margin-right: 5px;
+}
+
+.terminal-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #00ffff;
+    font-family: inherit;
+    font-size: inherit;
+    outline: none;
+}
+
+.terminal-cursor {
+    animation: blink 1s infinite;
+    color: #00ffff;
+}
+
+/* Folder Content */
+.folder-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.folder-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333;
+}
+
+.folder-title {
+    color: #00ffff;
+    font-size: 1.5rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.add-item-btn {
+    background: linear-gradient(45deg, #ff00ff, #00ffff);
+    border: none;
+    color: #000;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.add-item-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+.folder-items {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.folder-item {
+    background: rgba(0, 255, 255, 0.05);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.folder-item:hover {
+    background: rgba(0, 255, 255, 0.1);
+    border-color: rgba(0, 255, 255, 0.4);
+}
+
+.item-title {
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-family: 'Inter', sans-serif;
+}
+
+.item-content {
+    color: #ccc;
+    line-height: 1.5;
+    font-size: 0.9rem;
+}
+
+.item-date {
+    color: #666;
+    font-size: 0.8rem;
+    margin-top: 8px;
+}
+
+.add-item-form {
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #00ffff;
+    border-radius: 5px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.add-item-form input,
+.add-item-form textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+    border-radius: 3px;
+    padding: 10px;
+    color: #fff;
+    font-family: inherit;
+    margin-bottom: 10px;
+}
+
+.add-item-form input:focus,
+.add-item-form textarea:focus {
+    outline: none;
+    border-color: #00ffff;
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+}
+
+.add-item-form textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.form-buttons button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.save-btn {
+    background: #00ffff;
+    color: #000;
+}
+
+.cancel-btn {
+    background: #666;
+    color: #fff;
+}
+
+.form-buttons button:hover {
+    transform: scale(1.05);
+}
+
+/* Taskbar */
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.9), rgba(26, 0, 51, 0.9));
+    border-top: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+    backdrop-filter: blur(10px);
+}
+
+.taskbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.start-button {
+    background: linear-gradient(45deg, #ff00ff, #00ffff);
+    color: #000;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.start-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+.taskbar-separator {
+    width: 1px;
+    height: 20px;
+    background: #333;
+}
+
+.open-windows {
+    display: flex;
+    gap: 5px;
+}
+
+.taskbar-window {
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    color: #00ffff;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.taskbar-window:hover {
+    background: rgba(0, 255, 255, 0.2);
+}
+
+.taskbar-window.active {
+    background: rgba(0, 255, 255, 0.3);
+    border-color: rgba(0, 255, 255, 0.6);
+}
+
+.taskbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.system-tray {
+    display: flex;
+    gap: 15px;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.tray-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Notifications */
+.notifications {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notification {
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid #00ffff;
+    border-radius: 5px;
+    padding: 15px;
+    max-width: 300px;
+    animation: notificationSlide 0.3s ease-out;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.notification-title {
+    color: #00ffff;
+    font-weight: 500;
+    margin-bottom: 5px;
+    font-family: 'Inter', sans-serif;
+}
+
+.notification-message {
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes progressFill {
+    from { width: 0%; }
+    to { width: 100%; }
+}
+
+@keyframes messageAppear {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes backgroundPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+@keyframes windowAppear {
+    from { 
+        opacity: 0; 
+        transform: scale(0.8) translateY(-20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: scale(1) translateY(0); 
+    }
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+@keyframes notificationSlide {
+    from { 
+        opacity: 0; 
+        transform: translateX(100%); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateX(0); 
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .desktop-icons {
+        flex-direction: row;
+        flex-wrap: wrap;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+    }
+    
+    .desktop-icon {
+        width: 60px;
+    }
+    
+    .window {
+        min-width: 300px;
+        min-height: 250px;
+    }
+    
+    .logo-text {
+        font-size: 2.5rem;
+    }
+    
+    .boot-progress {
+        width: 300px;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}

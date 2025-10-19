@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindOS - Neural Interface</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Boot Screen -->
+    <div id="bootScreen" class="boot-screen">
+        <div class="boot-content">
+            <div class="logo">
+                <div class="logo-text">MindOS</div>
+                <div class="logo-subtitle">Neural Interface v2.1</div>
+            </div>
+            <div class="boot-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="boot-messages">
+                    <div class="boot-message">Initializing neural pathways...</div>
+                    <div class="boot-message">Loading consciousness drivers...</div>
+                    <div class="boot-message">Connecting to subconscious...</div>
+                    <div class="boot-message">Neural interface ready [OK]</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop -->
+    <div id="desktop" class="desktop hidden">
+        <!-- Background -->
+        <div class="desktop-background"></div>
+        
+        <!-- System Notifications -->
+        <div id="notifications" class="notifications"></div>
+        
+        <!-- Desktop Icons -->
+        <div class="desktop-icons">
+            <div class="desktop-icon" data-folder="ideas">
+                <div class="icon-image">💡</div>
+                <div class="icon-label">/ideas/</div>
+            </div>
+            <div class="desktop-icon" data-folder="dreams">
+                <div class="icon-image">🌙</div>
+                <div class="icon-label">/dreams/</div>
+            </div>
+            <div class="desktop-icon" data-folder="fears">
+                <div class="icon-image">⚡</div>
+                <div class="icon-label">/fears/</div>
+            </div>
+            <div class="desktop-icon" data-folder="memories">
+                <div class="icon-image">📸</div>
+                <div class="icon-label">/memories/</div>
+            </div>
+            <div class="desktop-icon" data-folder="trash">
+                <div class="icon-image">🗑️</div>
+                <div class="icon-label">/trash/</div>
+            </div>
+            <div class="desktop-icon" data-folder="terminal">
+                <div class="icon-image">⚡</div>
+                <div class="icon-label">Terminal</div>
+            </div>
+        </div>
+
+        <!-- Windows Container -->
+        <div id="windowsContainer" class="windows-container"></div>
+
+        <!-- Taskbar -->
+        <div class="taskbar">
+            <div class="taskbar-left">
+                <div class="start-button">MindOS</div>
+                <div class="taskbar-separator"></div>
+                <div id="openWindows" class="open-windows"></div>
+            </div>
+            <div class="taskbar-right">
+                <div class="system-tray">
+                    <div class="tray-item" id="anxietyLevel">Anxiety: <span>Low</span></div>
+                    <div class="tray-item" id="systemTime"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Window Templates -->
+    <template id="windowTemplate">
+        <div class="window">
+            <div class="window-header">
+                <div class="window-title"></div>
+                <div class="window-controls">
+                    <button class="window-btn minimize-btn">−</button>
+                    <button class="window-btn maximize-btn">□</button>
+                    <button class="window-btn close-btn">×</button>
+                </div>
+            </div>
+            <div class="window-content"></div>
+        </div>
+    </template>
+
+    <!-- Terminal Template -->
+    <template id="terminalTemplate">
+        <div class="terminal">
+            <div class="terminal-header">
+                <span>MindOS Terminal v2.1</span>
+            </div>
+            <div class="terminal-body">
+                <div class="terminal-output"></div>
+                <div class="terminal-input-line">
+                    <span class="terminal-prompt">mind@consciousness:~$ </span>
+                    <input type="text" class="terminal-input" autocomplete="off" spellcheck="false">
+                    <span class="terminal-cursor">█</span>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Folder Content Templates -->
+    <template id="folderTemplate">
+        <div class="folder-content">
+            <div class="folder-header">
+                <h2 class="folder-title"></h2>
+                <button class="add-item-btn">+ Add New</button>
+            </div>
+            <div class="folder-items"></div>
+            <div class="add-item-form hidden">
+                <input type="text" class="item-title" placeholder="Title...">
+                <textarea class="item-content" placeholder="Content..."></textarea>
+                <div class="form-buttons">
+                    <button class="save-btn">Save</button>
+                    <button class="cancel-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <audio id="ambientSound" loop>
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmUdBSqJ0fPTgjMGHm7A7+OZURE=" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
