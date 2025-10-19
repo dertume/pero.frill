@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindOS - Neural Interface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Boot Screen -->
+    <div id="boot-screen" class="boot-screen">
+        <div class="boot-content">
+            <div class="boot-logo">
+                <div class="neural-grid"></div>
+                <h1>MindOS</h1>
+                <p>Neural Interface v2.1.4</p>
+            </div>
+            <div class="boot-status">
+                <div class="boot-line">
+                    <span>Initializing neural interface...</span>
+                    <span class="status-ok">[OK]</span>
+                </div>
+                <div class="boot-line">
+                    <span>Loading subconscious modules...</span>
+                    <span class="status-ok">[OK]</span>
+                </div>
+                <div class="boot-line">
+                    <span>Establishing memory connections...</span>
+                    <span class="status-ok">[OK]</span>
+                </div>
+                <div class="boot-line">
+                    <span>Activating dream processor...</span>
+                    <span class="status-ok">[OK]</span>
+                </div>
+                <div class="boot-line">
+                    <span>System ready. Welcome to your mind.</span>
+                    <span class="status-ok">[OK]</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Desktop -->
+    <div id="desktop" class="desktop hidden">
+        <!-- Taskbar -->
+        <div class="taskbar">
+            <div class="taskbar-left">
+                <div class="start-button" id="start-button">
+                    <span>MindOS</span>
+                </div>
+            </div>
+            <div class="taskbar-center">
+                <div class="system-status">
+                    <span id="system-time">--:--</span>
+                    <span class="status-indicator" id="anxiety-level">Anxiety: Stable</span>
+                </div>
+            </div>
+            <div class="taskbar-right">
+                <div class="notification-area">
+                    <div class="notification" id="notification">
+                        <span>Загружаю подсознание...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desktop Icons -->
+        <div class="desktop-icons">
+            <div class="desktop-icon" data-folder="ideas">
+                <div class="icon-image">💡</div>
+                <span>Ideas</span>
+            </div>
+            <div class="desktop-icon" data-folder="dreams">
+                <div class="icon-image">🌙</div>
+                <span>Dreams</span>
+            </div>
+            <div class="desktop-icon" data-folder="fears">
+                <div class="icon-image">😰</div>
+                <span>Fears</span>
+            </div>
+            <div class="desktop-icon" data-folder="memories">
+                <div class="icon-image">🧠</div>
+                <span>Memories</span>
+            </div>
+            <div class="desktop-icon" data-folder="trash">
+                <div class="icon-image">🗑️</div>
+                <span>Trash</span>
+            </div>
+            <div class="desktop-icon" data-folder="terminal">
+                <div class="icon-image">💻</div>
+                <span>Terminal</span>
+            </div>
+        </div>
+
+        <!-- Windows Container -->
+        <div id="windows-container"></div>
+
+        <!-- Start Menu -->
+        <div id="start-menu" class="start-menu hidden">
+            <div class="start-menu-content">
+                <div class="start-menu-header">
+                    <h3>MindOS Applications</h3>
+                </div>
+                <div class="start-menu-items">
+                    <div class="start-menu-item" data-folder="ideas">
+                        <span class="item-icon">💡</span>
+                        <span>Ideas & Inspiration</span>
+                    </div>
+                    <div class="start-menu-item" data-folder="dreams">
+                        <span class="item-icon">🌙</span>
+                        <span>Dreams & Goals</span>
+                    </div>
+                    <div class="start-menu-item" data-folder="fears">
+                        <span class="item-icon">😰</span>
+                        <span>Fears & Anxieties</span>
+                    </div>
+                    <div class="start-menu-item" data-folder="memories">
+                        <span class="item-icon">🧠</span>
+                        <span>Memories</span>
+                    </div>
+                    <div class="start-menu-item" data-folder="trash">
+                        <span class="item-icon">🗑️</span>
+                        <span>Trash</span>
+                    </div>
+                    <div class="start-menu-item" data-folder="terminal">
+                        <span class="item-icon">💻</span>
+                        <span>Neural Terminal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cursor -->
+    <div id="cursor" class="cursor"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
